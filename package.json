@@ -1,0 +1,73 @@
+{
+  "name": "fixsense",
+  "displayName": "FixSense — AI Test Failure Analysis",
+  "description": "View AI-powered test failure analysis, root causes, and auto-fix suggestions inline in your editor.",
+  "version": "0.1.0",
+  "publisher": "fixsense",
+  "engines": { "vscode": "^1.85.0" },
+  "categories": ["Testing", "Linters"],
+  "keywords": ["testing", "ai", "playwright", "cypress", "jest", "vitest", "auto-fix"],
+  "icon": "images/icon.png",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/CopilotMe/fixsense-vscode"
+  },
+  "homepage": "https://fix-sense.com",
+  "activationEvents": [
+    "workspaceContains:**/*.spec.ts",
+    "workspaceContains:**/*.test.ts",
+    "workspaceContains:**/*.spec.js",
+    "workspaceContains:**/*.test.js"
+  ],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "configuration": {
+      "title": "FixSense",
+      "properties": {
+        "fixsense.apiKey": {
+          "type": "string",
+          "default": "",
+          "description": "Your FixSense API key from fix-sense.com/dashboard/settings",
+          "scope": "application"
+        },
+        "fixsense.apiUrl": {
+          "type": "string",
+          "default": "https://fix-sense.com",
+          "description": "FixSense API base URL",
+          "scope": "application"
+        },
+        "fixsense.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable/disable FixSense inline diagnostics",
+          "scope": "window"
+        }
+      }
+    },
+    "commands": [
+      {
+        "command": "fixsense.refresh",
+        "title": "FixSense: Refresh Analyses"
+      },
+      {
+        "command": "fixsense.openDashboard",
+        "title": "FixSense: Open Dashboard"
+      },
+      {
+        "command": "fixsense.setApiKey",
+        "title": "FixSense: Set API Key"
+      }
+    ]
+  },
+  "scripts": {
+    "build": "tsc",
+    "watch": "tsc -watch",
+    "package": "vsce package",
+    "publish": "vsce publish"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.85.0",
+    "@types/node": "^20.14.0",
+    "typescript": "^5.5.0"
+  }
+}
